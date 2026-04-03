@@ -1,5 +1,8 @@
 package ArraysStriverEasy;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class ArrayEasyStriver {
     public static void main(String[] args) {
         int arr[] = {45, 12, 78, 3, 56, 89, 1, 34};
@@ -31,8 +34,92 @@ public class ArrayEasyStriver {
         System.out.println("The missong number for arr234 is "+missingElement(arr2343));
         int[] arrOnes={1, 0, 1, 1, 0, 1} ;
         System.out.println("The consecutiveOnes "+consecutiveOnesInArray(arrOnes));
+        int[] arrRepeated= {4,1,2,1,2};
+        System.out.println(functionNotRepeating(arrRepeated));
+        System.out.println(functionNotRepeating2(arrRepeated));
+        int[] subArraySum= {10,5,2,7,1,9};
+        System.out.println(longestSubArraySum(subArraySum,8));
+        int arr6[]= {1,2,3,1,1,1,1};
+        int xx=3;
+        System.out.println("===========================");
+
+        System.out.println(longestSubArraySum2(arr6,xx));
 
 
+    }
+    //Longest Sub arr for non positive number
+    public static int longestSubArraySum2(int[] arr,int x) {
+    	int res=0;
+    	int sum=0;
+    	Map<Integer,Integer> prefixSum=new HashMap<>();
+    	for(int i=0;i<arr.length;i++) {
+    		sum=sum+arr[i];
+    		if(sum==x) {
+    			res=Math.max(res, i+1);
+    		}
+    		int k=sum-x;
+    		if(prefixSum.containsKey(k)) {
+    			int len=i-prefixSum.get(k);
+    			res=Math.max(res, len);
+    		}
+    		if(!prefixSum.containsKey(sum)) {
+    			prefixSum.put(sum, i);
+    		}
+    		
+    	}
+    	
+    	return res;
+    }
+    
+
+    //Longest Sub-array satisfy the sum
+    public static int longestSubArraySum(int[] arr,int x) {
+    	int i=0;
+    	int j=1;
+    	int sum=arr[i];
+    	int ans=0;
+    	while(i!=arr.length&&j!=arr.length) {
+    		
+    		if(sum==x) {
+    			ans=Math.max(ans, (j-i));
+    			sum=sum-arr[i];
+    			i++;
+    		}else if(sum>x) {
+    			sum=sum-arr[i];
+    			i++;
+    		}else {
+    			sum=sum+arr[j];
+    			j++;
+    		}
+    	}
+    	return ans;
+    }
+    //12Number not repeating in array
+    public static int functionNotRepeating2(int[] arr) {
+    	// using frequency array
+    	int res=-1;
+    	int maxi=arr[0];
+    	for(int i=1;i<arr.length;i++) {
+    		maxi=Math.max(maxi, arr[i]);
+    	}
+    	int[] freqArray=new int[maxi+1];
+    	for(int i=0;i<arr.length;i++) {
+    		freqArray[arr[i]]=freqArray[arr[i]]+1;
+    	}
+    	for(int i=0;i<freqArray.length;i++) {
+    		if(freqArray[i]==1) {
+    			return i;
+    		}
+    	}
+    	return res;
+    }
+    public static int functionNotRepeating(int[] arr) {
+    	//optimal solution XOR operation a^a=0;
+    	int res=arr[0];
+    	for(int i=1;i<arr.length;i++) {
+    		res=res^arr[i];
+    	}
+    	return res;
     }
     //11Count the consecutive one's
     public static int consecutiveOnesInArray(int[] arr){
